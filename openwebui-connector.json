@@ -1,0 +1,19 @@
+[
+  {
+    "type": "mcp",
+    "url": "http://host.docker.internal:8765/mcp",
+    "path": "",
+    "auth_type": "bearer",
+    "key": "change-me-long-random-token",
+    "config": {
+      "enable": true,
+      "function_name_filter_list": "",
+      "access_grants": []
+    },
+    "info": {
+      "id": "lisp-mcp",
+      "name": "Lisp MCP Server",
+      "description": "Common Lisp MCP server: eval_lisp, exec_command, filesystem tools, and user-defined Lisp tools."
+    }
+  }
+]

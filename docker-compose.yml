@@ -1,0 +1,25 @@
+services:
+  mcp:
+    build: .
+    image: mcp-lisp-openwebui:latest
+    container_name: mcp-lisp
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      MCP_PORT: "8765"
+      MCP_ROOT: /data/projects
+      # Bearer auth: use this same key in Open WebUI -> MCP connector -> Auth: Bearer -> Key
+      MCP_API_KEY: ${MCP_API_KEY:-change-me-long-random-token}
+      MCP_REQUIRE_AUTH: ${MCP_REQUIRE_AUTH:-true}
+      # Set this if you use OAuth 2.1 from outside localhost (e.g. tunnel or https domain)
+      MCP_SERVER_URL: ${MCP_SERVER_URL:-http://localhost:8765}
+      TOOLS_FILE: /app/tools.lisp
+      TOOLS_SAVE_FILE: /app/data/saved-tools.lisp
+      GRAFANA_URL: ${GRAFANA_URL:-}
+      GRAFANA_USER: ${GRAFANA_USER:-}
+      GRAFANA_PASS: ${GRAFANA_PASS:-}
+    volumes:
+      # Persist runtime-created tools and project files on the host
+      - ./data:/app/data
+      - ./projects:/data/projects
